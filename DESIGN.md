@@ -1,2 +1,29 @@
-# Design
-The demo uses a soft rose-and-white palette with a deep berry announcement bar, white RTL header, blush hero, photo-based category shortcuts, selected-products shelf, and responsive product grid. Rounded controls and warm pink surfaces give it a softer beauty-store feel while preserving the catalog flow. Cards show product photography, a key specification, price enquiry and an add-to-cart control. Product details expose specs with a quantity-aware cart control. Browse → add from card/details → responsive cart with quantity controls, item removal, and a summary; cart and favorites persist in local storage. No order/payment is submitted. CSS tokens are in `public/shop.css`.
+# Design — بازار (Bazaar)
+
+A market stall, not a boutique: the page is an indigo awning with saffron board signs, cream printed cards, and goods laid out on shelves you scroll sideways. It refuses the centred hero-plus-grid template and the white beauty card.
+
+## Ground
+
+- Indigo `#13206a` page, `#0c1550` for header plate and footer, both saturated; cream `#fdf3dd` is the printed surface every card and panel sits on.
+- Saffron `#f2b32c` carries whole bands — the announcement, the selected shelf, the card badges — never a thin accent. Brick `#a83c22` is the second voice: price tags, errors, destructive actions.
+- Text on indigo is warm cream (`#f6e9c9`) with `#b9bfe0` secondary; text on cream is ink `#111634` with `#5a5947` secondary.
+
+## Form
+
+- The awning: a 9px repeating saffron/brick fringe above the nav, drawn where a real shop would have it, and nowhere else.
+- Offset printing blocks: the hero photograph sits in a cream mat with a saffron block behind it, displaced like a second colour plate that missed registration by a few millimetres.
+- Shelves: categories and the selected shelf are horizontal `scroll-snap` rows, not grids — goods are browsed by sliding.
+- Price tags are paper: brick label, rotated two degrees, on every card.
+- Type is Vazirmatn; poster display at `clamp(30px,4.6vw,66px)`, body 15px/1.78. Controls are 5–6px corners, never pills.
+
+## Interaction
+
+- Cards lift and drop a saffron rule under their base on hover; the shelf tiles rise on a hard saffron shadow.
+- Primary buttons shift up-left and gain a hard ink shadow, like a printed block being pulled off the page.
+- The cart panel inverts the page: cream ground, saffron head bar, so the checkout reads as a paper form on the stall.
+
+## Layout
+
+- Desktop: two-column poster hero, shelf rows for categories and selection, three-up catalog.
+- Tablet: hero stacks, catalog falls to two columns.
+- Phone: shelves keep sliding, catalog two-up, panel takes the viewport minus 6%.
