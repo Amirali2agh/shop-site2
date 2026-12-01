@@ -22,8 +22,15 @@ A market stall, not a boutique: the page is an indigo awning with saffron board 
 - Primary buttons shift up-left and gain a hard ink shadow, like a printed block being pulled off the page.
 - The cart panel inverts the page: cream ground, saffron head bar, so the checkout reads as a paper form on the stall.
 
-## Layout
+## Composition
 
-- Desktop: two-column poster hero, shelf rows for categories and selection, three-up catalog.
-- Tablet: hero stacks, catalog falls to two columns.
-- Phone: shelves keep sliding, catalog two-up, panel takes the viewport minus 6%.
+The page is a printed poster, not a shop front with a picture in it:
+
+- **Overlay hero** — the photograph runs edge to edge behind everything, a deep indigo wash sits over its right side, and the headline, sentence and action board across it on a saffron block with a hard offset shadow. The hero has no column beside it.
+- **Sticky signage** — the catalog heading and filter row pin to the top of the viewport, like the board above a stall.
+- **Two oversized plates** — the catalog is two columns of 320px posters with 19px titles, not a three-up grid of small cards; shelves above keep their own sliding rhythm.
+- **Mobile reverses the stack** — the saffron board sits above the photograph instead of over it.
+
+## Motion
+
+Nothing translates under the pointer: shelves settle with a hard saffron shadow, cards warm their base rule, and photographs scale 3% inside their frame. A moving hover target traps the cursor at its edge and jitters, so the page never moves an interactive element.
