@@ -40,3 +40,12 @@ Below 760px a saffron bar pins to the bottom of the viewport with the live item 
 ## Motion
 
 Nothing translates under the pointer: shelves settle with a hard saffron shadow, cards warm their base rule, and photographs scale 3% inside their frame. A moving hover target traps the cursor at its edge and jitters, so the page never moves an interactive element.
+## Surfaces
+
+The overlay is a **side drawer**, not a modal: it docks to the inline-end edge, runs the full viewport height, and scrolls internally.
+
+- **Product detail** — the photograph is pinned to the drawer's top edge, full bleed, with the copy below it and the add control under the specifications.
+- **Cart** — receipt lines with dashed rules; the summary is a sticky saffron block welded to the drawer's bottom edge with stacked, full-width actions.
+- **Checkout** — two columns: name and phone share a row, then city, address, and note span the drawer; the submit is a full-width block.
+- **Favourites** — dashed receipt rows with a 54px plate.
+
