@@ -14,7 +14,9 @@ A market stall, not a boutique: the page is an indigo awning with saffron board 
 - Offset printing blocks: the hero photograph sits in a cream mat with a saffron block behind it, displaced like a second colour plate that missed registration by a few millimetres.
 - Shelves: categories and the selected shelf are horizontal `scroll-snap` rows, not grids — goods are browsed by sliding.
 - Price tags are paper: brick label, rotated two degrees, on every card.
-- Type is Vazirmatn; poster display at `clamp(30px,4.6vw,66px)`, body 15px/1.78. Controls are 5–6px corners, never pills.
+- Two self-hosted Persian voices (both SIL OFL): **Sahel** reads at 15px/1.72, and **Lalezar** shouts every heading from 26px to `clamp(32px,4.6vw,64px)`. A market board and a hand-lettered sign are different instruments, so the page uses both.
+- The product detail is a poster spread: a square plate of photography at the top, the sentence ruled with a saffron bar, and specifications as two columns of printed chips.
+- Controls are 5–6px corners, never pills.
 
 ## Interaction
 
@@ -30,6 +32,10 @@ The page is a printed poster, not a shop front with a picture in it:
 - **Sticky signage** — the catalog heading and filter row pin to the top of the viewport, like the board above a stall.
 - **Two oversized plates** — the catalog is two columns of 320px posters with 19px titles, not a three-up grid of small cards; shelves above keep their own sliding rhythm.
 - **Mobile reverses the stack** — the saffron board sits above the photograph instead of over it.
+
+## Mobile chrome
+
+Below 760px a saffron bar pins to the bottom of the viewport with the live item count and one "مشاهدهٔ سبد" action, its top edge cut by a brick rule. It retires while the cart dialog is open.
 
 ## Motion
 
