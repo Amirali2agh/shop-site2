@@ -17,7 +17,12 @@ const products=[
 {id:'argan-oil',cat:'oil',name:'روغن آرگان',image:'argan-oil.webp',desc:'روغن آرگان برای مراقبت و نرم‌کردن مو.',specs:['نرم‌کننده پس از حمام','ادعای محافظت در برابر حرارت و نور','قابل استفاده برای پوست سر و مراقبت از ریزش مو']},
 {id:'bleaching-powder',cat:'color',name:'پودر دکلره',image:'bleaching-powder.webp',desc:'پودر دکلره؛ پیش از استفاده، دستور و هشدارهای روی بسته‌بندی را بررسی کنید.',specs:['بدون آمونیاک','در دو رنگ آبی و سفید','قابلیت رسیدن به پایه ۹ و ۱۰']},
 {id:'instant-dye',cat:'color',name:'رنگ موی Strong Instant',image:'instant-dye-1.webp',images:['instant-dye-1.webp','instant-dye-2.webp','instant-dye-3.webp','instant-dye-4.webp','instant-dye-5.webp'],desc:'رنگ موی Strong Instant در چند نمونه رنگی.',specs:['بدون آمونیاک','ماندگاری: تا ۲ ماه','قابل استفاده به‌تنهایی یا ترکیب با ماسک و اکسیدان؛ دستور روی بسته‌بندی را ملاک قرار دهید']},
-{id:'junior-supreme',cat:'keratin',name:'جونیور سوپریم',image:'junior-supreme.webp',desc:'محصول جونیور سوپریم.',specs:['صافی و درخشندگی','ضد زردی و ضد وز']}
+{id:'junior-supreme',cat:'keratin',name:'جونیور سوپریم',image:'junior-supreme.webp',desc:'محصول جونیور سوپریم.',specs:['صافی و درخشندگی','ضد زردی و ضد وز']},
+{id:'henna-powder',cat:'color',name:'حنای طبیعی مو',image:'henna.webp',desc:'پودر حنا برای رنگ و تقویت سنتی مو.',specs:['حنای خالص','بدون افزودنی شیمیایی','دستور روی بسته‌بندی را ملاک بگیرید']},
+{id:'nabulsi-soap',cat:'shampoo',name:'صابون نابلسی',image:'nabulsi-soap.webp',desc:'صابون زیتون سنتی برای شست‌وشو.',specs:['زیتون و پتاس','برش دستی','بوی طبیعی زیتون']},
+{id:'apple-cider-rinse',cat:'mask',name:'سرکهٔ سیب برای آبکشی مو',image:'apple-vinegar.webp',desc:'آبکشی سنتی برای درخشندگی مو.',specs:['تخمیر طبیعی','پیش از مصرف رقیق کنید','بدون افزودنی']},
+{id:'solid-shampoo-bar',cat:'shampoo',name:'شامپو جامد گیاهی',image:'solid-shampoo.webp',desc:'شامپوی جامد بدون بسته‌بندی پلاستیکی.',specs:['بدون سولفات','مناسب سفر','ماندگاری بالا']},
+{id:'daily-conditioner',cat:'mask',name:'نرم‌کنندهٔ مو',image:'conditioner.webp',desc:'نرم‌کننده برای موهای خشک.',specs:['قوام سبک','مناسب مصرف روزانه','آبرسان']}
 ];
 const byId=id=>products.find(p=>p.id===id), image=(p,alt='',attr='')=>`<img src="assets/products/${p.image}" alt="${alt||p.name}" ${attr}>`;
 
@@ -49,7 +54,7 @@ let cart=Array.isArray(load('cart',[]))?load('cart',[]).filter(l=>l&&byId(l.id)&
 let fav=new Set(Array.isArray(load('fav',[]))?load('fav',[]).filter(byId):[]), cat='all', q='', sort='default', mode='', slide=0, toastTimer;
 const panel=$('#panel'), body=$('#panel-body');
 const cartQuantity=()=>cart.reduce((sum,line)=>sum+line.qty,0);
-function persistLocalState(){try{localStorage.setItem('binux-demo:cart',JSON.stringify(cart));localStorage.setItem('binux-demo:fav',JSON.stringify([...fav]));}catch{} const count=cartQuantity();$('#count').textContent=num(count);$('#cart-button').setAttribute('aria-label',`سبد خرید، ${num(count)} کالا`);}
+function persistLocalState(){try{localStorage.setItem('binux-demo:cart',JSON.stringify(cart));localStorage.setItem('binux-demo:fav',JSON.stringify([...fav]));}catch{} const count=cartQuantity();$('#count').textContent=num(count);$('#cart-button').setAttribute('aria-label',`سبد خرید، ${num(count)} کالا`);const bar=$('#buybar-count');if(bar)bar.textContent=num(count);}
 function notify(text){const t=$('#toast');t.textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.textContent=''},2500)}
 const catImages={keratin:'keratin-gold',shampoo:'argan-shampoo',mask:'collagen-mask',oil:'argan-oil',color:'instant-dye-1'};
 const categoryButtons=kind=>Object.entries(cats).filter(([id])=>kind!=='photo'||id!=='all').map(([id,label])=>kind==='photo'?`<button class="cat-item" data-cat="${id}"><img src="assets/products/${catImages[id]}.webp" alt=""><span>${label}</span></button>`:`<button ${kind==='chip'?'class="chip"':''} data-cat="${id}">${id==='all'?'همه':label}</button>`).join('');

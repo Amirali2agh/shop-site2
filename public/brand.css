@@ -1,1 +1,9 @@
-.brand,.footer img{background:var(--navy);border-radius:7px;padding:6px 9px}.announcement,.nav{font-size:13px}@media(max-width:580px){.announcement,.nav{font-size:12px}.nav{gap:10px}}
+/* بازار — the wordmark sits on an indigo plate above the saffron fringe. */
+.brand{display:inline-flex;align-items:center;padding:8px 12px;background:#0c1550;border-radius:6px}
+.brand img{width:112px;height:auto}
+.footer img{width:104px}
+.announcement,.nav{font-size:13px}
+@media(max-width:760px){
+  .announcement,.nav{font-size:12px}
+  .brand img{width:94px}
+}
